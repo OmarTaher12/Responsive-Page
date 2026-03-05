@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault Studio — Digital Craft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ══ WELCOME POPUP ══════════════════════════════ -->
+  <div class="popup-backdrop" id="popupBackdrop" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="popup" id="popup">
+      <button class="popup-close" id="popupClose" aria-label="Close popup"><i class="fa-solid fa-xmark"></i></button>
+      <div class="popup-eyebrow">New — 2025 Roster</div>
+      <h2 class="popup-title" id="popupTitle">We're taking on<br><em>3 new clients</em><br>this quarter.</h2>
+      <p class="popup-desc">Serious about shipping something great? Let's talk before the spots fill up.</p>
+      <div class="popup-actions">
+        <a href="#contact" class="popup-cta" id="popupCta">
+          Book a call
+          <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="popup-skip" id="popupDismiss">Maybe later</button>
+      </div>
+      <div class="popup-social-proof">
+        <div class="psp-avatars">
+          <div class="psp-av" style="background:#c8a882">AS</div>
+          <div class="psp-av" style="background:#8b9e7a">MR</div>
+          <div class="psp-av" style="background:#7a8eaa">LK</div>
+        </div>
+        <span>3 clients joined this month</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SERVICE DETAIL WIDGET ══════════════════════ -->
+  <div class="sw-backdrop" id="swBackdrop"></div>
+  <aside class="sw-panel" id="swPanel" role="dialog" aria-modal="true" aria-labelledby="swTitle">
+    <div class="sw-scroll">
+      <div class="sw-head">
+        <div>
+          <div class="sw-eyebrow" id="swEyebrow">Service</div>
+          <h3 class="sw-title" id="swTitle">—</h3>
+        </div>
+        <button class="sw-close" id="swClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <p class="sw-desc" id="swDesc"></p>
+
+      <div class="sw-block">
+        <div class="sw-block-label"><i class="fa-solid fa-map-signs"></i> Roadmap</div>
+        <ol class="sw-roadmap" id="swRoadmap"></ol>
+      </div>
+
+      <div class="sw-block">
+        <div class="sw-block-label"><i class="fa-solid fa-layer-group"></i> Tech Stack</div>
+        <div class="sw-chips" id="swStack"></div>
+      </div>
+
+      <div class="sw-stats-row" id="swStats"></div>
+
+      <a href="#contact" class="sw-cta" id="swCta">
+        Start this project
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="#" class="logo">VAULT<span>.</span></a>
+      <nav class="main-nav">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Clients</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-right">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+          <span class="theme-label" id="themeLabel">Dark</span>
+          <div class="theme-track"><div class="theme-thumb"></div></div>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <button class="overlay-close" id="overlayClose"><i class="fa-solid fa-xmark"></i></button>
+    <nav class="overlay-nav">
+      <a href="#about"        class="overlay-link">About</a>
+      <a href="#services"     class="overlay-link">Services</a>
+      <a href="#testimonials" class="overlay-link">Clients</a>
+      <a href="#contact"      class="overlay-link">Contact</a>
+    </nav>
+    <div class="overlay-foot">hello@vaultstudio.co</div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-top">
+      <span class="hero-tag">Est. 2019 — Cairo</span>
+      <span class="hero-tag">Available for Work</span>
+    </div>
+    <div class="hero-headline-wrap">
+      <h1 class="hero-headline">
+        <span class="line">We craft</span>
+        <span class="line italic">digital things</span>
+        <span class="line">that last.</span>
+      </h1>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-desc">A boutique technology studio building products, platforms, and experiences for brands that refuse to be ordinary.</p>
+      <a href="#services" class="cta-link">
+        See our work
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-marquee-wrap">
+      <div class="marquee"><div class="marquee-inner">
+        <span>Cloud Infrastructure</span><span class="dot">·</span>
+        <span>AI Products</span><span class="dot">·</span>
+        <span>DevOps</span><span class="dot">·</span>
+        <span>Data Engineering</span><span class="dot">·</span>
+        <span>Security</span><span class="dot">·</span>
+        <span>Analytics</span><span class="dot">·</span>
+        <span>Cloud Infrastructure</span><span class="dot">·</span>
+        <span>AI Products</span><span class="dot">·</span>
+        <span>DevOps</span><span class="dot">·</span>
+        <span>Data Engineering</span><span class="dot">·</span>
+        <span>Security</span><span class="dot">·</span>
+        <span>Analytics</span><span class="dot">·</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="section-num">01</div>
+        <div class="about-img-col">
+          <div class="about-img-box">
+            <div class="about-img-inner"><i class="fa-solid fa-microchip"></i></div>
+            <div class="about-img-label">Founded 2019</div>
+          </div>
+          <div class="about-stat-block">
+            <div class="big-stat">500<sup>+</sup></div>
+            <div class="big-stat-label">Projects shipped across<br>40 countries worldwide</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <h2 class="section-heading">We're not an agency.<br><em>We're your team.</em></h2>
+        <p class="body-text">Vault Studio is a 30-person technology collective operating out of Cairo. We don't do pitch decks and retainer bloat — we do honest craft, ship fast, and stay until things are right.</p>
+        <p class="body-text">Since 2019 we've quietly worked alongside startups, scaleups, and the occasional Fortune 500 who found us through word of mouth and decided to stay.</p>
+        <div class="about-pills">
+          <span><i class="fa-solid fa-circle-check"></i> SOC 2 Certified</span>
+          <span><i class="fa-solid fa-circle-check"></i> ISO 27001</span>
+          <span><i class="fa-solid fa-circle-check"></i> 99.9% Uptime SLA</span>
+          <span><i class="fa-solid fa-circle-check"></i> 24/7 Support</span>
+        </div>
+        <a href="#contact" class="pill-btn">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header">
+      <div class="section-num">02</div>
+      <h2 class="section-heading">What we<br><em>actually do.</em></h2>
+    </div>
+    <div class="services-list">
+
+      <article class="service-row" data-service="cloud" tabindex="0">
+        <div class="service-row-left">
+          <span class="service-index">01</span>
+          <h3 class="service-name">Cloud Infrastructure</h3>
+        </div>
+        <p class="service-blurb">Auto-scaling compute, global CDN, zero-downtime deploys — bills that make sense.</p>
+        <button class="service-arrow" aria-label="Cloud Infrastructure details"><i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+
+      <article class="service-row" data-service="ai" tabindex="0">
+        <div class="service-row-left">
+          <span class="service-index">02</span>
+          <h3 class="service-name">AI & Machine Learning</h3>
+        </div>
+        <p class="service-blurb">Pre-built pipelines, custom model training, real-time inference — no $500k engagement needed.</p>
+        <button class="service-arrow" aria-label="AI details"><i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+
+      <article class="service-row" data-service="security" tabindex="0">
+        <div class="service-row-left">
+          <span class="service-index">03</span>
+          <h3 class="service-name">Cybersecurity</h3>
+        </div>
+        <p class="service-blurb">Zero-trust architecture, DDoS protection, end-to-end encryption. We sleep well so you do too.</p>
+        <button class="service-arrow" aria-label="Cybersecurity details"><i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+
+      <article class="service-row" data-service="data" tabindex="0">
+        <div class="service-row-left">
+          <span class="service-index">04</span>
+          <h3 class="service-name">Data Engineering</h3>
+        </div>
+        <p class="service-blurb">Petabyte-scale warehousing, streaming pipelines, BI dashboards. Turn noise into decisions.</p>
+        <button class="service-arrow" aria-label="Data Engineering details"><i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+
+      <article class="service-row" data-service="devops" tabindex="0">
+        <div class="service-row-left">
+          <span class="service-index">05</span>
+          <h3 class="service-name">DevOps & CI/CD</h3>
+        </div>
+        <p class="service-blurb">Kubernetes, IaC, GitOps. Ship ten times a day without waking anyone up at 3am.</p>
+        <button class="service-arrow" aria-label="DevOps details"><i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+
+      <article class="service-row" data-service="analytics" tabindex="0">
+        <div class="service-row-left">
+          <span class="service-index">06</span>
+          <h3 class="service-name">Analytics Platform</h3>
+        </div>
+        <p class="service-blurb">Real-time dashboards, predictive insights, custom KPI tracking. Numbers that tell a story.</p>
+        <button class="service-arrow" aria-label="Analytics details"><i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="testimonials-header">
+      <div class="section-num">03</div>
+      <h2 class="section-heading">People talk.<br><em>Here's what they say.</em></h2>
+    </div>
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="tcard">
+        <blockquote>"Cut our infra costs by 42% and tripled deployment frequency. Honestly felt like they cared more about our product than we did."</blockquote>
+        <footer><div class="tcard-avatar" style="background:#c8a882">AS</div><div><strong>Ahmed Saber</strong><span>CTO, FinTech Cairo</span></div></footer>
+      </div>
+      <div class="tcard">
+        <blockquote>"Their AI inference API handles 2M requests daily without blinking. Support response under 15 minutes every single time."</blockquote>
+        <footer><div class="tcard-avatar" style="background:#8b9e7a">MR</div><div><strong>Maya Rodriguez</strong><span>VP Engineering, DataStream</span></div></footer>
+      </div>
+      <div class="tcard">
+        <blockquote>"Migrated our entire monolith to microservices in 8 weeks. Zero downtime. Zero drama. Recommended to every founder I know."</blockquote>
+        <footer><div class="tcard-avatar" style="background:#7a8eaa">LK</div><div><strong>Lars Kaufmann</strong><span>Platform Lead, EcommerceDE</span></div></footer>
+      </div>
+      <div class="tcard">
+        <blockquote>"They didn't just build what we asked for. They questioned everything and made us build something better. Rare quality."</blockquote>
+        <footer><div class="tcard-avatar" style="background:#b88a7a">NF</div><div><strong>Nadia Fouad</strong><span>Founder, Riyadh SaaS Co.</span></div></footer>
+      </div>
+    </div>
+    <div class="testimonials-controls">
+      <button class="t-btn" id="tPrev"><i class="fa-solid fa-arrow-left"></i></button>
+      <div class="t-dots" id="tDots"></div>
+      <button class="t-btn" id="tNext"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-split">
+      <div class="contact-left">
+        <div class="section-num">04</div>
+        <h2 class="section-heading">Got a project?<br><em>Let's talk.</em></h2>
+        <p class="body-text">We take on two new clients per month. No RFP nonsense, just a real conversation about what you're building.</p>
+        <div class="contact-details">
+          <a href="mailto:hello@vaultstudio.co" class="contact-line"><i class="fa-solid fa-envelope"></i>hello@vaultstudio.co</a>
+          <a href="tel:+20212345678" class="contact-line"><i class="fa-solid fa-phone"></i>+20 2 1234 5678</a>
+          <div class="contact-line"><i class="fa-solid fa-location-dot"></i>Smart Village, Cairo, Egypt</div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <form id="contactForm" class="contact-form">
+          <div class="field-row">
+            <div class="field"><label for="fname">First name</label><input type="text" id="fname" placeholder="Ahmed" required /></div>
+            <div class="field"><label for="lname">Last name</label><input type="text" id="lname" placeholder="Saber" required /></div>
+          </div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" placeholder="you@company.com" required /></div>
+          <div class="field">
+            <label for="budget">Budget range</label>
+            <select id="budget">
+              <option value="">Select a range…</option>
+              <option>Under $10k</option><option>$10k — $50k</option>
+              <option>$50k — $150k</option><option>$150k+</option>
+            </select>
+          </div>
+          <div class="field"><label for="message">Tell us about the project</label><textarea id="message" placeholder="What are you building? What's broken? What's the dream?" required></textarea></div>
+          <button type="submit" class="submit-btn">
+            Send it over
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="form-msg" id="formMsg"><i class="fa-solid fa-circle-check"></i> Got it. We'll be in touch within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-logo">VAULT<span>.</span></div>
+        <p class="footer-tagline">A boutique technology studio. Honest craft, fast ships, built to last.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Cloud Infrastructure</a></li>
+          <li><a href="#services">AI & Machine Learning</a></li>
+          <li><a href="#services">Cybersecurity</a></li>
+          <li><a href="#services">Data Engineering</a></li>
+          <li><a href="#services">DevOps & CI/CD</a></li>
+          <li><a href="#services">Analytics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Clients</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Blog</a></li>
+          <li><a href="#contact">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Stay in the loop</h4>
+        <p>Monthly notes on engineering, product, and the occasional hot take.</p>
+        <form class="nl-form" id="nlForm">
+          <input type="email" placeholder="your@email.com" required />
+          <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <div class="nl-msg" id="nlMsg"><i class="fa-solid fa-circle-check"></i> You're in.</div>
+      </div>
+
+    </div>
+
+    <div class="footer-bar">
+      <span>&copy; 2026 Vault Studio. All rights reserved.</span>
+      <div class="footer-bar-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+      <span class="footer-offices">Cairo · Dubai · Berlin</span>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
